@@ -1,0 +1,96 @@
+import init.sun8i.usb.rc
+
+on post-fs-data
+    # insmod  /system/vendor/modules/fatfs.ko
+	# csi module
+	insmod	/system/vendor/modules/videobuf-core.ko
+	insmod	/system/vendor/modules/videobuf-dma-contig.ko
+	insmod /system/vendor/modules/cci.ko
+	insmod /system/vendor/modules/vfe_os.ko
+	insmod /system/vendor/modules/vfe_subdev.ko
+#	insmod /system/vendor/modules/ov4689_sdv.ko
+#	insmod /system/vendor/modules/imx179s.ko
+#	insmod /system/vendor/modules/imx179.ko	
+#	insmod /system/vendor/modules/imx179s_8.ko
+	insmod /system/vendor/modules/imx175.ko
+	insmod /system/vendor/modules/vfe_v4l2.ko
+#    insmod /system/vendor/modules/8189es.ko
+	# uvc sensor
+	# insmod /system/vendor/modules/videobuf2-core.ko
+	# insmod /system/vendor/modules/videobuf2-memops.ko
+	# insmod /system/vendor/modules/videobuf2-vmalloc.ko
+	# insmod /system/vendor/modules/uvcvideo.ko
+	
+#gsensor module
+#	insmod /system/vendor/modules/bma250.ko
+#        insmod /system/vendor/modules/sw-device.ko
+
+on boot
+#  start adbd
+#    start debuggerd
+#    start standby
+
+# Set FS_SIMPLE_CACHE_SIZE property, when fs use directIO, the value must be 64K align,
+# this property will effect only when WRITE_FILE_METHOD is FS_SIMPLE_CACHE
+    setprop media.cedarx.cache_size 1048576
+
+# Set WRITE_FILE_METHOD property, value:FS_THREAD_CACHE, FS_SIMPLE_CACHE, FS_NO_CACHE
+    setprop media.cedarx.WRITE_FILE_METHOD FS_SIMPLE_CACHE
+
+# Set REC_VBV_TIME property
+#    setprop media.cedarx.REC_VBV_TIME 2
+
+# Set FrameInterval property, unit: ms
+    setprop media.cedarx.PlayFrameInterval 30
+	
+#	setprop		ro.udisk.lable	XS550PRO
+#	setprop		ro.udisk.lable 	TAKARACS27
+#	setprop		ro.udisk.lable 	RBIRD CS23
+
+service adbd /sbin/adbd
+    class main
+    disabled
+    socket adbd stream 660 system system
+    seclabel u:r:adbd:s0
+
+# adbd on at boot in emulator
+
+#on property:ro.kernel.qemu=1
+
+on init
+#    write /proc/sys/net/core/rmem_max 327680
+#    write /proc/sys/net/core/wmem_max 327680
+#    write /proc/sys/net/core/rmem_default 327680
+#    write /proc/sys/net/core/wmem_default 327680
+    export FRAMEBUFFER  /dev/graphics/fb0
+    export MG_CFG_PATH /
+    export CAMLINUX_TMP_FILE /data/~mg_tmp
+#   export MG_DEFAULTMODE "320x240-32bpp"
+    export MG_DEFAULTMODE "220x176-32bpp"
+    export FB_SYNC "1"
+	
+service startupSound /system/bin/startup_music /system/res/others/startup.wav
+    class core
+    oneshot
+
+service standby /system/bin/standbyservice
+    class main
+    disabled
+    root media
+    oneshot
+
+service sdv /system/bin/sdv
+    class main
+    oneshot
+
+
+# WiFi STA and SD card settings
+service sta /system/bin/sh /sta.sh
+    class main
+    oneshot
+
+# Onboard RTSP server (rtspd.c): waits until wlan0 has an IPv4 address,
+# then serves sdv's local H.264 stream as rtsp://<camera-ip>:8554/live
+service rtspd /rtspd --wait-if wlan0 --port 8554
+    class main
+    oneshot
