@@ -106,7 +106,7 @@ To avoid rebuilding the `system` SquashFS partition, the static binary `/rtspd` 
 │   ├── full_img_no_sta.fex     # Original stock factory firmware (Wi-Fi AP mode only)
 │   ├── full_img_no_rtsp.fex    # Intermediate firmware (Wi-Fi STA enabled, no onboard RTSP)
 │   ├── script/backup.cmd       # ADB backup utility to dump your own camera's firmware
-│   └── ... (7 files)          # Unpacked internal components from the original firmware image
+│   └── ... (7 files)           # Unpacked internal components from the original firmware image
 ├── src/
 │   ├── rtspd.c                 # C source code for the onboard RTSP server (pthreads, no heavy stdio)
 │   └── rtspd                   # Cross-compiled static ARM binary (46,368 bytes)
