@@ -1,5 +1,5 @@
 ## [English README.md](./README.md)
-# Onboard RTSP Server & Wi-Fi STA Mod для Rekam A320 / F60B 4K (Allwinner V3)
+# RTSP Server & Wi-Fi STA Mod для Rekam A320 / F60B 4K (Allwinner V3)
 
 Модификация прошивки бюджетной экшн-камеры **Rekam A320 / F60B 4K** на базе процессора **Allwinner V3 (`sun8iw8p1`)**. Проект добавляет режим клиента Wi-Fi в режиме клиента (**STA**) и полноценный встроенный **RTSP-сервер** на порт `:8554`, полностью избавляя от необходимости использовать проприетарное мобильное приложение XDV или внешний ПК-мост. Также содержит архив прошивок: без RTSP, но с WiFi STA и оригинального дампа с камеры.
 
@@ -98,7 +98,7 @@
 
 ## 3. Структура репозитория
 
-#### *Примечание: структура системы и её исходники относятся к версии с RTSP (full_img.fex)*
+#### *Примечание: структура системы и её исходники относятся к версии с RTSP (`full_img.fex`)*
 
 ```text
 ├── awbridge.py                 # ПК-мост (XDV UDP/TCP -> RTSP) для прошивки без встроенного rtspd
@@ -129,4 +129,4 @@
 - **wpa_supplicant взят из [проекта реверс-инжиниринга SJCAM SJ4000 Air](https://github.com/keowu/sjcam)**
 - **Большую часть работы выполнял Claude Sonnet 5.6 (medium) и DeepSeek-v4.1-flash-1214 (+pro)**
 
-### [Статья о процессе модификации](https://vk.ru/@zernovyt-rtsp-na-f60b-claude-deepseek-i-ya)
+### [Моя статья о процессе модификации](https://vk.ru/@zernovyt-rtsp-na-f60b-claude-deepseek-i-ya)
