@@ -147,4 +147,4 @@ To avoid rebuilding the `system` SquashFS partition, the static binary `/rtspd` 
 * **`wpa_supplicant` binary sourced from the [SJCAM SJ4000 Air Reverse Engineering Project](https://github.com)**
 * **Most of the reverse engineering and code generation was carried out by Claude Sonnet 5.6 (medium) and DeepSeek-v4.1-flash-1214 (+pro)**
 
-### [My article on the modification process (in Russian)](https://vk.ru)
+### [My article on the modification process (in Russian)](https://vk.ru/@zernovyt-rtsp-na-f60b-claude-deepseek-i-ya)
